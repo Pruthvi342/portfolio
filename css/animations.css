@@ -1,0 +1,29 @@
+@keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+@keyframes blobFloat1 { 0%,100% { transform: translate(0,0) scale(1); } 25% { transform: translate(100px,-60px) scale(1.1); } 50% { transform: translate(-50px,80px) scale(0.9); } 75% { transform: translate(80px,40px) scale(1.05); } }
+@keyframes blobFloat2 { 0%,100% { transform: translate(0,0) scale(1); } 25% { transform: translate(-80px,60px) scale(1.15); } 50% { transform: translate(60px,-50px) scale(0.85); } 75% { transform: translate(-40px,-80px) scale(1.1); } }
+@keyframes blobFloat3 { 0%,100% { transform: translate(0,0) scale(1); } 33% { transform: translate(60px,-40px) scale(1.1); } 66% { transform: translate(-40px,60px) scale(0.95); } }
+@keyframes rotateBorder { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+@keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0; } }
+@keyframes scrollWheel { 0%,100% { transform: translateX(-50%) translateY(0); opacity: 1; } 50% { transform: translateX(-50%) translateY(8px); opacity: 0.3; } }
+@keyframes fadeUp { 0%,100% { opacity: 0.6; transform: translateX(-50%) translateY(0); } 50% { opacity: 1; transform: translateX(-50%) translateY(-8px); } }
+@keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+@keyframes pulseGlow { 0%,100% { opacity: 0.5; transform: scale(1); } 50% { opacity: 1; transform: scale(1.1); } }
+
+.reveal-text { opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.4,0,0.2,1); }
+.reveal-text.revealed { opacity: 1; transform: translateY(0); }
+.reveal-up { opacity: 0; transform: translateY(60px); transition: all 0.8s cubic-bezier(0.4,0,0.2,1); transition-delay: var(--delay, 0s); }
+.reveal-up.revealed { opacity: 1; transform: translateY(0); }
+.reveal-left { opacity: 0; transform: translateX(-60px); transition: all 0.8s cubic-bezier(0.4,0,0.2,1); transition-delay: var(--delay, 0s); }
+.reveal-left.revealed { opacity: 1; transform: translateX(0); }
+.reveal-right { opacity: 0; transform: translateX(60px); transition: all 0.8s cubic-bezier(0.4,0,0.2,1); transition-delay: var(--delay, 0s); }
+.reveal-right.revealed { opacity: 1; transform: translateX(0); }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-text,.reveal-up,.reveal-left,.reveal-right { opacity: 1; transform: none; transition: none; }
+  .blob,.blob-1,.blob-2,.blob-3,.blob-4,.profile-card,.scroll-indicator,.back-to-top { animation: none !important; }
+  .mouse-glow,.cursor,.cursor-trail { display: none; }
+  body { cursor: auto; }
+  .btn,.social-icon,.hamburger,.back-to-top,.modal-close,.project-card,.certificate-card { cursor: pointer; }
+  .glass-card:hover,.project-card:hover,.certificate-card:hover { transform: none; }
+  .skill-progress { transition: none; }
+}

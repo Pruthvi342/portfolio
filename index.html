@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Pruthvi Hegde — Final Year CS & Business Systems student, Java Developer, AI & ML Enthusiast. Premium portfolio.">
+  <meta name="keywords" content="Pruthvi Hegde, Java Developer, AI, ML, Portfolio, Power BI">
+  <meta name="author" content="Pruthvi Hegde">
+  <meta property="og:title" content="Pruthvi Hegde — Portfolio">
+  <meta property="og:description" content="Java Developer | AI Enthusiast | Power BI Developer">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Pruthvi Hegde — Portfolio">
+  <meta name="twitter:description" content="Java Developer | AI Enthusiast | Power BI Developer">
+  <title>Pruthvi Hegde — Portfolio</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- LOADER -->
+  <div class="loader" id="loader" role="status" aria-label="Loading">
+    <div class="loader-content">
+      <div class="loader-logo">PH</div>
+      <div class="loader-bar"><div class="loader-progress" id="loaderProgress"></div></div>
+      <div class="loader-percent" id="loaderPercent">0%</div>
+    </div>
+  </div>
+
+  <!-- CURSOR -->
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
+  <div class="cursor-trail" id="cursorTrail" aria-hidden="true"></div>
+
+  <!-- NOISE -->
+  <div class="noise-overlay" aria-hidden="true"></div>
+
+  <!-- BACKGROUND -->
+  <div class="bg-container" aria-hidden="true">
+    <div class="bg-gradient"></div>
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+    <div class="blob blob-4"></div>
+    <canvas id="particlesCanvas"></canvas>
+  </div>
+  <div class="mouse-glow" id="mouseGlow" aria-hidden="true"></div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+    <div class="nav-container">
+      <a href="#home" class="nav-logo" aria-label="Home">
+        <span class="logo-text">P<span class="logo-accent">H</span></span>
+      </a>
+      <ul class="nav-menu" id="navMenu" role="menubar">
+        <li role="none"><a href="#home" class="nav-link active" role="menuitem">Home</a></li>
+        <li role="none"><a href="#about" class="nav-link" role="menuitem">About</a></li>
+        <li role="none"><a href="#skills" class="nav-link" role="menuitem">Skills</a></li>
+        <li role="none"><a href="#education" class="nav-link" role="menuitem">Education</a></li>
+        <li role="none"><a href="#experience" class="nav-link" role="menuitem">Experience</a></li>
+        <li role="none"><a href="#projects" class="nav-link" role="menuitem">Projects</a></li>
+        <li role="none"><a href="#achievements" class="nav-link" role="menuitem">Achievements</a></li>
+        <li role="none"><a href="#certificates" class="nav-link" role="menuitem">Certificates</a></li>
+        <li role="none"><a href="#contact" class="nav-link" role="menuitem">Contact</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-container">
+      <div class="hero-content">
+        <p class="hero-greeting reveal-text">Hello, I'm</p>
+        <h1 class="hero-name reveal-text">
+          <span class="name-line">Pruthvi</span>
+          <span class="name-line name-gradient">Hegde</span>
+        </h1>
+        <p class="hero-subtitle reveal-text">Final Year Computer Science & Business Systems Student</p>
+        <div class="hero-role reveal-text">
+          <span class="role-label">I'm a&nbsp;</span>
+          <span class="typing-text" id="typingText" aria-live="polite"></span>
+          <span class="typing-cursor">|</span>
+        </div>
+        <div class="hero-buttons reveal-text">
+          <a href="assets/resume.pdf" class="btn btn-primary magnetic-btn" download aria-label="Download Resume">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>Download Resume</span>
+            <div class="btn-glow"></div>
+          </a>
+          <a href="#projects" class="btn btn-secondary magnetic-btn">
+            <span>View Projects</span>
+            <div class="btn-glow"></div>
+          </a>
+          <a href="#contact" class="btn btn-outline magnetic-btn">
+            <span>Contact Me</span>
+            <div class="btn-glow"></div>
+          </a>
+        </div>
+        <div class="hero-socials reveal-text">
+          <a href="https://github.com/Pruthvi342" target="_blank" rel="noopener" class="social-icon magnetic-btn" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          </a>
+          <a href="https://linkedin.com/in/pruthvi-hegde-490051309" target="_blank" rel="noopener" class="social-icon magnetic-btn" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          </a>
+          <a href="mailto:pruthvihegde44@gmail.com" class="social-icon magnetic-btn" aria-label="Email">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="profile-card glass-card" id="profileCard">
+          <div class="profile-card-border"></div>
+          <div class="profile-card-inner">
+            <div class="profile-image-wrapper">
+              <img src="assets/images/profile.png" alt="Pruthvi Hegde" class="profile-image" loading="eager">
+              <div class="profile-image-glow"></div>
+            </div>
+            <h3 class="profile-name">Pruthvi Hegde</h3>
+            <p class="profile-title">Final Year CS & BS Student</p>
+            <div class="profile-stats">
+              <div class="stat">
+                <span class="stat-number counter" data-target="4">0</span>
+                <span class="stat-label">Projects</span>
+              </div>
+              <div class="stat">
+                <span class="stat-number counter" data-target="3">0</span>
+                <span class="stat-label">Certifications</span>
+              </div>
+              <div class="stat">
+                <span class="stat-number counter" data-target="1">0</span>
+                <span class="stat-label">Internship</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-indicator" aria-hidden="true">
+      <div class="mouse"><div class="wheel"></div></div>
+      <p>Scroll</p>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section about" id="about">
+    <div class="container">
+      <h2 class="section-title reveal-text">About <span class="text-accent">Me</span></h2>
+      <div class="about-grid">
+        <div class="about-card glass-card reveal-up">
+          <div class="about-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="32" height="32"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+          <h3>Who I Am</h3>
+          <p>Hello! I'm Pruthvi Hegde, a Final Year Computer Science & Business Systems student passionate about Java Development, Artificial Intelligence, Machine Learning, Data Analytics, and Full Stack Development. I enjoy solving real-world problems using technology and continuously learning new tools.</p>
+        </div>
+        <div class="about-card glass-card reveal-up" style="--delay: 0.15s">
+          <div class="about-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="32" height="32"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+          <h3>Career Objective</h3>
+          <p>To work as a Software Engineer where I can build impactful products while continuously improving my technical and problem-solving skills.</p>
+        </div>
+        <div class="about-card glass-card reveal-up" style="--delay: 0.3s">
+          <div class="about-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="32" height="32"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <h3>Personal Details</h3>
+          <ul class="about-details">
+            <li><span class="detail-label">Location:</span> Karnataka, India</li>
+            <li><span class="detail-label">Languages:</span> English, Kannada, Hindi</li>
+            <li><span class="detail-label">Interests:</span> AI, ML, Java, Power BI, Open Source</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="section skills" id="skills">
+    <div class="container">
+      <h2 class="section-title reveal-text">My <span class="text-accent">Skills</span></h2>
+      <div class="skills-grid">
+        <div class="skill-category glass-card reveal-up">
+          <h3 class="skill-category-title">Programming</h3>
+          <div class="skill-item"><div class="skill-header"><span>Java</span><span class="skill-percent">88%</span></div><div class="skill-bar"><div class="skill-progress" data-progress="88"></div></div></div>
+          <div class="skill-item"><div class="skill-header"><span>Python</span><span class="skill-percent">82%</span></div><div class="skill-bar"><div class="skill-progress" data-progress="82"></div></div></div>
+          <div class="skill-item"><div class="skill-header"><span>C</span><span class="skill-percent">72%</span></div><div class="skill-bar"><div class="skill-progress" data-progress="72"></div></div></div>
+          <div class="skill-item"><div class="skill-header"><span>SQL</span><span class="skill-percent">78%</span></div><div class="skill-bar"><div class="skill-progress" data-progress="78"></div></div></div>
+        </div>
+        <div class="skill-category glass-card reveal-up" style="--delay:0.1s">
+          <h3 class="skill-category-title">Web Development</h3>
+          <div class="skill-item"><div class="skill-header"><span>HTML</span><span class="skill-percent">90%</span></div><div class="skill-bar"><div class="skill-progress" data-progress="90"></div></div></div>
+          <div class="skill-item"><div class="skill-header"><span>CSS</span><span class="skill-percent">85%</span></div><div class="skill-bar"><div class="skill-progress" data-progress="85"></div></div></div>
+          <div class="skill-item"><div class="skill-header"><span>JavaScript</span><span class="skill-percent">78%</span></div><div class="skill-bar"><div class="skill-progress" data-progress="78"></div></div></div>
+        </div>
+        <div class="skill-category glass-card reveal-up" style="--delay:0.2s">
+          <h3 class="skill-category-title">Database</h3>
+          <div class="skill-item"><div class="skill-header"><span>MySQL</span><span class="skill-percent">80%</span></div><div class="skill-bar"><div class="skill-progress" data-progress="80"></div></div></div>
+          <div class="skill-item"><div class="skill-header"><span>SQLite</span><span class="skill-percent">75%</span></div><div class="skill-bar"><div class="skill-progress" data-progress="75"></div></div></div>
+        </div>
+        <div class="skill-category glass-card reveal-up" style="--delay:0.3s">
+          <h3 class="skill-category-title">Frameworks</h3>
+          <div class="skill-item"><div class="skill-header"><span>Flask</span><span class="skill-percent">75%</span></div><div class="skill-bar"><div class="skill-progress" data-progress="75"></div></div></div>
+          <div class="skill-item"><div class="skill-header"><span>OpenCV</span><span class="skill-percent">80%</span></div><div class="skill-bar"><div class="skill-progress" data-progress="80"></div></div></div>
+          <div class="skill-item"><div class="skill-header"><span>face_recognition</span><span class="skill-percent">78%</span></div><div class="skill-bar"><div class="skill-progress" data-progress="78"></div></div></div>
+        </div>
+        <div class="skill-category glass-card reveal-up" style="--delay:0.4s">
+          <h3 class="skill-category-title">AI & ML</h3>
+          <div class="skill-item"><div class="skill-header"><span>Machine Learning</span><span class="skill-percent">76%</span></div><div class="skill-bar"><div class="skill-progress" data-progress="76"></div></div></div>
+          <div class="skill-item"><div class="skill-header"><span>Computer Vision</span><span class="skill-percent">80%</span></div><div class="skill-bar"><div class="skill-progress" data-progress="80"></div></div></div>
+          <div class="skill-item"><div class="skill-header"><span>Deep Learning Basics</span><span class="skill-percent">68%</span></div><div class="skill-bar"><div class="skill-progress" data-progress="68"></div></div></div>
+        </div>
+        <div class="skill-category glass-card reveal-up" style="--delay:0.5s">
+          <h3 class="skill-category-title">Tools</h3>
+          <div class="skill-item"><div class="skill-header"><span>Git / GitHub</span><span class="skill-percent">85%</span></div><div class="skill-bar"><div class="skill-progress" data-progress="85"></div></div></div>
+          <div class="skill-item"><div class="skill-header"><span>VS Code</span><span class="skill-percent">92%</span></div><div class="skill-bar"><div class="skill-progress" data-progress="92"></div></div></div>
+          <div class="skill-item"><div class="skill-header"><span>Power BI</span><span class="skill-percent">82%</span></div><div class="skill-bar"><div class="skill-progress" data-progress="82"></div></div></div>
+          <div class="skill-item"><div class="skill-header"><span>Jupyter Notebook</span><span class="skill-percent">80%</span></div><div class="skill-bar"><div class="skill-progress" data-progress="80"></div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section class="section education" id="education">
+    <div class="container">
+      <h2 class="section-title reveal-text">My <span class="text-accent">Education</span></h2>
+      <div class="timeline">
+        <div class="timeline-line" aria-hidden="true"></div>
+        <div class="timeline-item reveal-left">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card glass-card">
+            <span class="timeline-date">2023 – 2027</span>
+            <h3>Bachelor of Engineering</h3>
+            <p class="timeline-institution">Computer Science & Business Systems</p>
+            <p class="timeline-college">KS School of Engineering and Management</p>
+            <p class="timeline-detail">CGPA: 8.06 | Expected Graduation: 2027</p>
+          </div>
+        </div>
+        <div class="timeline-item reveal-right" style="--delay:0.15s">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card glass-card">
+            <span class="timeline-date">2021 – 2023</span>
+            <h3>Pre-University (PUC)</h3>
+            <p class="timeline-institution">Science Stream</p>
+            <p class="timeline-college">MES Chaitanya PU College, Sirsi</p>
+            <p class="timeline-detail">Percentage: 83%</p>
+          </div>
+        </div>
+        <div class="timeline-item reveal-left" style="--delay:0.3s">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card glass-card">
+            <span class="timeline-date">2021</span>
+            <h3>SSLC</h3>
+            <p class="timeline-institution">State Board</p>
+            <p class="timeline-college">Shree Sharadamba English Medium High School, Bhairumbe</p>
+            <p class="timeline-detail">Percentage: 81%</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="section experience" id="experience">
+    <div class="container">
+      <h2 class="section-title reveal-text">My <span class="text-accent">Experience</span></h2>
+      <div class="timeline">
+        <div class="timeline-line" aria-hidden="true"></div>
+        <div class="timeline-item reveal-left">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card glass-card">
+            <span class="timeline-date">June 2026 – July 2026</span>
+            <h3>Power BI Intern</h3>
+            <p class="timeline-institution">Cognifyz Technologies</p>
+            <ul class="timeline-bullets">
+              <li>Built interactive dashboards for investment analytics</li>
+              <li>Performed data visualization and business insights generation</li>
+              <li>Transformed raw data into actionable visual reports</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="section projects" id="projects">
+    <div class="container">
+      <h2 class="section-title reveal-text">My <span class="text-accent">Projects</span></h2>
+      <div class="projects-grid">
+        <div class="project-card glass-card reveal-up" data-tilt>
+          <div class="project-image">
+            <div class="project-image-overlay"></div>
+            <div class="project-image-content">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="48" height="48"><path d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+            </div>
+          </div>
+          <div class="project-content">
+            <div class="project-status completed">Completed</div>
+            <h3 class="project-title">Face Recognition Attendance System</h3>
+            <p class="project-description">Real-time face recognition system for automatic attendance tracking with admin dashboard and detailed reports.</p>
+            <div class="project-tech">
+              <span>Python</span><span>OpenCV</span><span>Flask</span><span>SQLite</span>
+            </div>
+            <div class="project-features">
+              <span>Real-time recognition</span><span>Auto attendance</span><span>Admin dashboard</span><span>Reports</span>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/Pruthvi342" target="_blank" rel="noopener" class="btn btn-small btn-outline magnetic-btn">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                GitHub
+              </a>
+              </div>
+          </div>
+        </div>
+        <div class="project-card glass-card reveal-up" data-tilt style="--delay:0.1s">
+          <div class="project-image">
+            <div class="project-image-overlay"></div>
+            <div class="project-image-content">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="48" height="48"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+            </div>
+          </div>
+          <div class="project-content">
+            <div class="project-status ongoing">Ongoing</div>
+            <h3 class="project-title">DeepTrust-UPI</h3>
+            <p class="project-description">AI-powered Deepfake Fraud Detection Framework for Secure UPI Transactions using advanced ML models and post-quantum cryptography.</p>
+            <div class="project-tech">
+              <span>ML</span><span>XGBoost</span><span>Isolation Forest</span><span>Explainable AI</span><span>PCA</span><span>PQC</span>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/Pruthvi342" target="_blank" rel="noopener" class="btn btn-small btn-outline magnetic-btn">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                GitHub
+              </a>
+              </div>
+          </div>
+        </div>
+        <div class="project-card glass-card reveal-up" data-tilt style="--delay:0.2s">
+          <div class="project-image">
+            <div class="project-image-overlay"></div>
+            <div class="project-image-content">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="48" height="48"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
+            </div>
+          </div>
+          <div class="project-content">
+            <div class="project-status completed">Completed</div>
+            <h3 class="project-title">IPL Analytics Dashboard</h3>
+            <p class="project-description">Interactive Power BI dashboard analyzing IPL match statistics, player performance, and team trends with rich visualizations.</p>
+            <div class="project-tech">
+              <span>Power BI</span><span>DAX</span><span>Data Viz</span>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/Pruthvi342" target="_blank" rel="noopener" class="btn btn-small btn-outline magnetic-btn">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                GitHub
+              </a>
+              </div>
+          </div>
+        </div>
+        <div class="project-card glass-card reveal-up" data-tilt style="--delay:0.3s">
+          <div class="project-image">
+            <div class="project-image-overlay"></div>
+            <div class="project-image-content">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="48" height="48"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </div>
+          </div>
+          <div class="project-content">
+            <div class="project-status completed">Completed</div>
+            <h3 class="project-title">Gender Based Investment Dashboard</h3>
+            <p class="project-description">Data analytics dashboard visualizing gender-based investment patterns and trends using Power BI.</p>
+            <div class="project-tech">
+              <span>Power BI</span><span>Data Analytics</span>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/Pruthvi342" target="_blank" rel="noopener" class="btn btn-small btn-outline magnetic-btn">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                GitHub
+              </a>
+              </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACHIEVEMENTS -->
+  <section class="section achievements" id="achievements">
+    <div class="container">
+      <h2 class="section-title reveal-text">My <span class="text-accent">Achievements</span></h2>
+      <div class="achievements-grid">
+        <div class="achievement-card glass-card reveal-up">
+          <div class="achievement-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="40" height="40"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+          <span class="achievement-number counter" data-target="4">0</span>
+          <span class="achievement-label">Projects</span>
+        </div>
+        <div class="achievement-card glass-card reveal-up" style="--delay:0.1s">
+          <div class="achievement-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="40" height="40"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+          <span class="achievement-number counter" data-target="1">0</span>
+          <span class="achievement-label">Internship</span>
+        </div>
+        <div class="achievement-card glass-card reveal-up" style="--delay:0.2s">
+          <div class="achievement-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="40" height="40"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg></div>
+          <span class="achievement-number counter" data-target="3">0</span>
+          <span class="achievement-label">Certifications</span>
+        </div>
+        <div class="achievement-card glass-card reveal-up" style="--delay:0.3s">
+          <div class="achievement-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="40" height="40"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+          <span class="achievement-number counter" data-target="1">0</span>
+          <span class="achievement-label">NSS Volunteer</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATES -->
+  <section class="section certificates" id="certificates">
+    <div class="container">
+      <h2 class="section-title reveal-text">My <span class="text-accent">Certificates</span></h2>
+      <div class="certificates-grid">
+        <div class="certificate-card glass-card reveal-up">
+          <div class="certificate-image-wrapper">
+            <img src="assets/images/certificates/cert-1.png" alt="Power BI Internship Certificate" class="certificate-image" loading="lazy">
+          </div>
+          <div class="certificate-info">
+            <h3>Power BI Internship</h3>
+            <p>Cognifyz Technologies</p>
+            <button class="btn btn-small btn-outline view-cert-btn" data-cert="0">View Certificate</button>
+          </div>
+        </div>
+        <div class="certificate-card glass-card reveal-up" style="--delay:0.1s">
+          <div class="certificate-image-wrapper">
+            <img src="assets/images/certificates/cert-2.png" alt="Data Analytics Job Simulation Certificate" class="certificate-image" loading="lazy">
+          </div>
+          <div class="certificate-info">
+            <h3>Data Analytics Job Simulation</h3>
+            <p>Deloitte (Forage)</p>
+            <button class="btn btn-small btn-outline view-cert-btn" data-cert="1">View Certificate</button>
+          </div>
+        </div>
+        <div class="certificate-card glass-card reveal-up" style="--delay:0.2s">
+          <div class="certificate-image-wrapper">
+            <img src="assets/images/certificates/cert-3.png" alt="Prompt Engineering Certificate" class="certificate-image" loading="lazy">
+          </div>
+          <div class="certificate-info">
+            <h3>Introduction to Prompt Engineering</h3>
+            <p>Simplilearn SkillUp</p>
+            <button class="btn btn-small btn-outline view-cert-btn" data-cert="2">View Certificate</button>
+          </div>
+        </div>
+        <div class="certificate-card glass-card reveal-up" style="--delay:0.3s">
+          <div class="certificate-image-wrapper">
+            <img src="assets/images/certificates/cert-4.png" alt="Additional Certificate" class="certificate-image" loading="lazy">
+          </div>
+          <div class="certificate-info">
+            <h3>Additional Certification</h3>
+            <p>Professional Development</p>
+            <button class="btn btn-small btn-outline view-cert-btn" data-cert="3">View Certificate</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATE MODAL -->
+  <div class="modal-overlay" id="certModal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-content glass-card">
+      <button class="modal-close" aria-label="Close modal">&times;</button>
+      <img src="" alt="Certificate" class="modal-image" id="certModalImage">
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <section class="section contact" id="contact">
+    <div class="container">
+      <h2 class="section-title reveal-text">Get In <span class="text-accent">Touch</span></h2>
+      <div class="contact-grid">
+        <div class="contact-form-wrapper glass-card reveal-left">
+          <form class="contact-form" id="contactForm" novalidate>
+            <div class="form-group">
+              <label for="name">Name</label>
+              <input type="text" id="name" name="name" required autocomplete="name" placeholder="Your name">
+            </div>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" required autocomplete="email" placeholder="your@email.com">
+            </div>
+            <div class="form-group">
+              <label for="subject">Subject</label>
+              <input type="text" id="subject" name="subject" required placeholder="Subject">
+            </div>
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="5" required placeholder="Your message..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-submit magnetic-btn">
+              <span>Send Message</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            </button>
+          </form>
+        </div>
+        <div class="contact-info reveal-right">
+          <div class="contact-info-card glass-card">
+            <h3>Let's work together</h3>
+            <p>Feel free to reach out for collaborations or just a friendly hello!</p>
+            <div class="contact-details">
+              <div class="contact-detail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span>pruthvihegde44@gmail.com</span></div>
+              <div class="contact-detail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Karnataka, India</span></div><div class="contact-detail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg><span>+91 8971821742</span></div>
+            </div>
+            <div class="contact-socials">
+              <a href="https://github.com/Pruthvi342" target="_blank" rel="noopener" class="social-icon magnetic-btn" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg></a>
+              <a href="https://linkedin.com/in/pruthvi-hegde-490051309" target="_blank" rel="noopener" class="social-icon magnetic-btn" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+              <a href="mailto:pruthvihegde44@gmail.com" class="social-icon magnetic-btn" aria-label="Email"><svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></a>
+            </div>
+          </div>
+          <div class="map-container glass-card">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3888.5!2d77.5!3d12.97!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTLCsDU4JzEyLjAiTiA3N8KwMzAnMDAuMCJF!5e0!3m2!1sen!2sin!4v1" width="100%" height="200" style="border:0;border-radius:16px" allowfullscreen="" loading="lazy" title="Location"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <a href="#home" class="footer-logo">P<span class="text-accent">H</span></a>
+        <p class="footer-text">&copy; 2026 Pruthvi Hegde. Built with passion.</p>
+        <div class="footer-links">
+          <a href="https://github.com/Pruthvi342" target="_blank" rel="noopener" aria-label="GitHub">GitHub</a>
+          <a href="https://linkedin.com/in/pruthvi-hegde-490051309" target="_blank" rel="noopener" aria-label="LinkedIn">LinkedIn</a>
+          <a href="mailto:pruthvihegde44@gmail.com" aria-label="Email">Email</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BACK TO TOP -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <script src="js/particles.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
+
+
